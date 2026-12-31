@@ -41,13 +41,21 @@ PROFILES = {
     "yoruba": {
         "name": "Yoruba Daily", "short": "Yoruba", "color": "#2d6a4f", "glyph": "Y",
         "src": Path(r"C:\Users\akinb\OneDrive\Documents\Yoruba\Yoruba App\dist"),
-        "content_globs": ["content.json", "img/**/*"],
-        "ls_include": "yoruba-", "fab": "bottom:70px;right:8px",
+        "content_globs": ["content.json", "img/**/*", "snd/**/*"],
+        "ls_include": "yoruba-", "fab": "bottom:calc(env(safe-area-inset-bottom,0px) + 96px);right:8px",
         "defer_marker": "function lsSave(){try{localStorage.setItem('yoruba-daily-v1'",
         "replace": [
             ("fetch('content.json')", "PWA.fetch('content.json')"),
             ("loading:'lazy',decoding:'async',src:inf.f}", "loading:'lazy',decoding:'async','data-pwa-src':inf.f}"),
-            ("setStatus('Not saving: open in Claude',true);", "setStatus('Saved on this device');"),
+            ("setStatus(remote?'Offline: will save later':'Not saving: open in Claude',true);", "setStatus('Saved on this device');"),
+            # sounds: every recording is decrypted whole, so none is played straight from its address
+            ("e.p=fetch('snd/'+f+'.mp3')", "e.p=PWA.fetch('snd/'+f+'.mp3')"),
+            ("return !c&&k===id?'snd/'+id+'.mp3':'';", "return '';"),
+            # swipe feed: the photo is a CSS background, which the picture swapper does not see
+            ("e.style.backgroundImage=Math.abs(i-F.at)<3?'url(\"'+v.pic.f+'\")':'';",
+             "if(Math.abs(i-F.at)<3)PWA.blobUrl(v.pic.f).then(function(u){e.style.backgroundImage='url(\"'+u+'\")';}).catch(function(){});else e.style.backgroundImage='';"),
+            # the gear button stays out of the way during a session and in the feed
+            (".tabs{position:fixed;", "body.inrun .pwa-fab,body.infeed .pwa-fab{display:none!important}.tabs{position:fixed;"),
         ],
     },
 }

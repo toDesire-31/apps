@@ -17,6 +17,7 @@ a strong one and do not share it.
 
 ## Using it
 1. Open the site once online on the device. Type the passphrase once. The app then downloads itself.
+   Yoruba Daily is about 48 MB with its recordings (12/31), so do this on Wi-Fi and leave it open for a minute.
 2. Add to Home Screen. From then on it opens instantly and offline.
 3. Gear button (small, in a corner): **Export progress** makes one file with all your progress; AirDrop it to the
    other device (works with no internet) and use **Import progress** there. Newer answers win; anything that
